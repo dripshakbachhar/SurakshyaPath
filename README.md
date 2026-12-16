@@ -42,6 +42,8 @@ The objective is to make modelling choices transparent and their computational e
 - **Route experiments:** Evaluate nearest-neighbour and 2-opt route distances.
 - **Resource allocation:** Compare allocations under different budgets.
 - **Research workspace:** Run reproducible experiments and inspect results.
+- **Historical workspace:** Explore verified, source-backed aggregate records
+  for Kathmandu Valley without mixing them with the synthetic benchmark.
 - **Analytics:** Examine distributions, temporal patterns, and data quality.
 
 ## Research benchmark
@@ -56,6 +58,11 @@ The objective is to make modelling choices transparent and their computational e
 The benchmark uses deterministic synthetic data. Generated locations are not actual police incident coordinates. Results demonstrate algorithmic behaviour under specified assumptions, not real-world crime patterns or operational effectiveness.
 
 See [Data Sources](./data/data_sources.md) and [Research Limitations](./research/LIMITATIONS.md).
+
+The historical workspace currently has no verified source documents or
+observations. The bulletin count cited in earlier project notes has not been
+confirmed against its original document and is excluded from historical
+results. See [Historical Research Methodology](./docs/historical-research.md).
 
 ## Technology
 
@@ -129,6 +136,7 @@ See [Deployment Guide](./docs/deployment.md) and [Security Policy](./SECURITY.md
 - [Project Overview](./PROJECT_OVERVIEW.md)
 - [Architecture](./docs/architecture.md)
 - [Data Sources](./data/data_sources.md)
+- [Historical Research Methodology](./docs/historical-research.md)
 - [Experimental Design](./research/EXPERIMENT.md)
 - [Research Results](./research/RESULTS.md)
 - [Research Limitations](./research/LIMITATIONS.md)

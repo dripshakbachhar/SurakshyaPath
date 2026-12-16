@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A transparent historical research workspace for verified, aggregate public-safety records in Kathmandu Valley." />
+  <meta name="theme-color" content="#f5f3ed" />
+  <title>Historical Research · SurakshyaPath</title>
+  <link rel="icon" href="/images/surakshya-path-logo.png" type="image/png" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/history.css" />
+  <script src="/js/history.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to historical research</a>
+  <header class="history-header">
+    <a class="wordmark" href="/" aria-label="SurakshyaPath home">
+      <img src="/images/surakshya-path-logo.png" alt="" />
+      <span>SurakshyaPath <small>Research workspace</small></span>
+    </a>
+    <nav aria-label="Site navigation">
+      <a href="/">Overview</a>
+      <a href="/workspace.html?tab=research">Synthetic experiments</a>
+      <a href="/workspace.html">Workspace</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="history-main" tabindex="-1">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Kathmandu Valley · Historical evidence</p>
+      <h1 id="page-title">Patterns need context.</h1>
+      <p class="research-question">How have recorded public-safety patterns in Kathmandu Valley changed over time, and what contextual factors should be considered before interpreting those changes?</p>
+      <p class="intro-copy">This workspace is designed for verified, source-backed aggregate records. It separates recorded administrative measures from underlying crime occurrence and shows no historical result unless its source and extraction have been verified.</p>
+    </section>
+
+    <section class="selection-section" aria-labelledby="selection-title">
+      <div class="section-heading">
+        <p class="eyebrow">01 / Define the comparison</p>
+        <h2 id="selection-title">Historical selection</h2>
+      </div>
+      <form id="history-filters" class="filter-grid">
+        <label>
+          <span>Primary period</span>
+          <select id="primary-period" name="year" disabled>
+            <option value="">No verified periods available</option>
+          </select>
+        </label>
+        <label>
+          <span>Compare with</span>
+          <select id="compare-period" name="compareYear" disabled>
+            <option value="">No verified periods available</option>
+          </select>
+        </label>
+        <label>
+          <span>Administrative measure</span>
+          <select id="measure" name="measure">
+            <option value="registered_cases">Registered cases</option>
+            <option value="complaints">Complaints</option>
+            <option value="arrests">Arrests</option>
+            <option value="accused_persons">Accused persons</option>
+            <option value="other_administrative_indicator">Other administrative indicator</option>
+          </select>
+        </label>
+        <label>
+          <span>Category</span>
+          <select id="category" name="category" disabled>
+            <option value="">All documented categories</option>
+          </select>
+        </label>
+        <label>
+          <span>Reporting period</span>
+          <select id="period-type" name="periodType">
+            <option value="">All period types</option>
+            <option value="monthly">Monthly</option>
+            <option value="annual">Annual</option>
+            <option value="cumulative">Cumulative</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <div class="scope-control">
+          <span>Geographical scope</span>
+          <strong>Kathmandu Valley</strong>
+          <small>Valley-wide records only</small>
+        </div>
+      </form>
+      <p id="history-status" class="status-line" role="status" aria-live="polite">Loading verified historical evidence…</p>
+    </section>
+
+    <section class="analysis-section" aria-labelledby="comparison-title">
+      <div class="section-heading">
+        <p class="eyebrow">02 / Read the evidence</p>
+        <h2 id="comparison-title">Historical comparison</h2>
+      </div>
+      <div id="quality-warning" class="quality-warning" role="note" hidden></div>
+      <div class="analysis-grid">
+        <section class="visual-panel" aria-labelledby="chart-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Comparison view</p><h3 id="chart-title">Recorded values by period</h3></div>
+            <span id="chart-unit" class="unit-label">Unit depends on source measure</span>
+          </div>
+          <div id="comparison-chart" class="chart-area" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table>
+              <caption>Verified historical observations available for the selected filters</caption>
+              <thead>
+                <tr><th scope="col">Reporting period</th><th scope="col">Category</th><th scope="col">Recorded value</th><th scope="col">Source</th><th scope="col">Original Nepali text</th></tr>
+              </thead>
+              <tbody id="observations-table"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="comparison-notes" aria-labelledby="change-title">
+          <p class="eyebrow">Calculated, not causal</p>
+          <h3 id="change-title">Difference between periods</h3>
+          <div id="comparison-results" class="comparison-results">
+            <p class="empty-note">A comparison requires two verified periods and compatible records.</p>
+          </div>
+          <p class="formula-note">Absolute change = primary value − comparison value. Percentage change uses the comparison value as its denominator; it is undefined when that value is zero.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="context-section" aria-labelledby="context-title">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Assess the record</p>
+        <h2 id="context-title">What can shape the record?</h2>
+      </div>
+      <div class="context-grid">
+        <article>
+          <h3>Reporting consistency</h3>
+          <p id="coverage-summary">Source coverage and reporting dates are not yet documented in the historical workspace.</p>
+          <p>Changes in definitions, classification, geographic coverage, or reporting cadence can break a comparison. An absent archive entry is not assumed to be a zero or a missing month.</p>
+        </article>
+        <article>
+          <h3>Documented context</h3>
+          <p id="context-summary">No contextual source has been verified for this period. Possible explanations are not presented as findings.</p>
+          <p>Population movement, policy changes, and reporting practices require their own reliable sources before they can be used as explanatory context.</p>
+        </article>
+        <article>
+          <h3>Population and resources</h3>
+          <p>No population denominator or compatible published resource series is available here. Rates and resource-to-case comparisons are therefore not calculated.</p>
+          <p>Historical census denominators do not, by themselves, represent short-term population movement.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sources-section" aria-labelledby="sources-title">
+      <div class="section-heading">
+        <p class="eyebrow">04 / Trace the source</p>
+        <h2 id="sources-title">Source inspection</h2>
+      </div>
+      <div id="source-list" class="source-list">
+        <p class="empty-note">No source documents are currently registered as verified historical evidence.</p>
+      </div>
+    </section>
+
+    <details class="methodology">
+      <summary>Definitions and methodology</summary>
+      <div class="methodology-copy">
+        <p><strong>Recorded cases are not the same as underlying crime occurrence.</strong> Counts describe administrative records under a particular reporting definition; they can be affected by reporting, registration, and classification practices.</p>
+        <p>Complaints, registered cases, arrests, and accused persons are distinct measures and are never combined. Monthly totals and cumulative totals remain separate. Only observations with a verified source, verified extraction, compatible reporting definitions, and Kathmandu Valley-wide scope may enter a comparison.</p>
+        <p>A displayed zero is a source-reported zero. Missing, unavailable, and suppressed values are represented separately and are not converted to zero. Comparison periods must share a documented measure, unit, period type, comparability group, geography, definition, and classification version.</p>
+        <p>Nepali numerals are normalized without replacing the preserved source text. Fiscal-year labels are assigned from the reported Nepali month and year using Shrawan as the fiscal-year start; dates are not inferred from incomplete source text.</p>
+      </div>
+    </details>
+  </main>
+
+  <footer class="history-footer">
+    <span>SurakshyaPath · Historical Research Workspace</span>
+    <a href="#sources-title">Source register</a>
+  </footer>
+</body>
+</html>

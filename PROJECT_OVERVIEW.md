@@ -14,7 +14,11 @@ validated operational guidance.
 - `algorithms/` contains the scoring, routing, allocation, analytics, and
   dataset-comparison implementations.
 - `data/` contains the canonical synthetic data and separate runtime data
-  files. Do not commit local runtime records.
+  files, plus a curated store for verified historical source observations.
+  Do not commit local runtime records.
+- `public/research/history/` provides the historical research workspace at
+  `/research/history`, backed by a read-only API and evidence store that is
+  separate from the synthetic benchmark.
 - `storage/json-storage.js` provides atomic best-effort local JSON persistence
   and a deployment read-only adapter.
 - `experiments/` contains deterministic research scripts, results, figures,
@@ -44,4 +48,5 @@ experimental outputs. They are not validated real-world predictions or
 operational instructions. See [SECURITY.md](./SECURITY.md),
 [docs/architecture.md](./docs/architecture.md), and
 [docs/deployment.md](./docs/deployment.md) for boundaries and deployment
-requirements.
+requirements. The historical workspace currently has no verified source
+documents or observations; see [docs/historical-research.md](./docs/historical-research.md).

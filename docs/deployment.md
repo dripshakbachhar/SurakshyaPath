@@ -39,6 +39,13 @@ Public read-only mode does not initialize a persistent write adapter and does
 not accept imports, dataset switches, or community reports. It does not expose
 visitor-specific storage.
 
+The historical workspace at `/research/history` is a static page backed by
+`GET /api/research/history`. Its curated source and observation file is
+packaged with the application and is read-only at runtime. No historical
+observation is currently verified in the repository, so the endpoint returns
+an explicit empty state. Do not add a public upload or JSON write route for
+historical source material.
+
 The browser parses a selected CSV/JSON file locally. On submission, the mapped
 records—not the original file—are transmitted to the application server. Do
 not upload personally identifiable or sensitive incident records to an

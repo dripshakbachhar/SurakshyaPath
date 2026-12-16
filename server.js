@@ -16,6 +16,7 @@ const { buildDataQuality, buildIntelligence } = require('./algorithms/intelligen
 const Temporal = require('./public/js/temporal');
 const { loadSyntheticIncidents } = require('./data/live-incidents');
 const { prepareImportedDataset } = require('./data/imported-dataset');
+const HistoricalData = require('./data/historical-data');
 const { createStorage, PersistentStorageError, resolveOperatingMode } = require('./storage/json-storage');
 const ImportLimits = require('./public/js/import-limits');
 const RESEARCH_SUMMARY = require('./experiments/results/summary/research-summary.json');
@@ -349,6 +350,84 @@ app.get('/api/research/summary', (req, res) => {
     warnings: [
       'Synthetic age anchors do not establish exact event times; event-hour analysis is unavailable.',
       'Spatial rankings, routes, and allocations are experimental outputs, not validated real-world operational instructions.'
+    ]
+  });
+});
+app.get('/api/research/history', (req, res) => {
+  const allowed = new Set(['measure', 'category', 'year', 'compareYear', 'periodType']);
+  const unexpected = Object.keys(req.query).filter(key => !allowed.has(key));
+  if (unexpected.length) {
+    return res.status(400).json({ error: `Unsupported historical research filter: ${unexpected[0]}.` });
+  }
+  const filters = {};
+  for (const [key, value] of Object.entries(req.query)) {
+    if (typeof value !== 'string' || value.length > 80) {
+      return res.status(400).json({ error: `Historical research filter ${key} must be a single value of at most 80 characters.` });
+    }
+    if (key === 'measure' && !HistoricalData.MEASURES.includes(value)) {
+      return res.status(400).json({ error: 'Unsupported historical research measure.' });
+    }
+    if (key === 'periodType' && !HistoricalData.REPORTING_PERIOD_TYPES.includes(value)) {
+      return res.status(400).json({ error: 'Unsupported historical reporting-period type.' });
+    }
+    if ((key === 'year' || key === 'compareYear') && !/^\d{4}\/\d{2}$|^\d{4}$/.test(value)) {
+      return res.status(400).json({ error: 'Historical year must be a four-digit year.' });
+    }
+    if (key === 'category' && !/^[\p{L}\p{N}\s._-]+$/u.test(value)) {
+      return res.status(400).json({ error: 'Historical category contains unsupported characters.' });
+    }
+    filters[key === 'periodType' ? 'periodType' : key] = value;
+  }
+
+  const dataset = HistoricalData.loadHistoricalDataset();
+  const eligible = HistoricalData.verifiedObservations(dataset, filters);
+  const requestedPeriods = [filters.year, filters.compareYear].filter(Boolean);
+  const observations = eligible.filter(observation => {
+    if (!requestedPeriods.length) return true;
+    return requestedPeriods.includes(HistoricalData.observationPeriod(observation));
+  });
+  const verifiedSources = dataset.sources.filter(source =>
+    source.verificationStatus === 'verified' &&
+    observations.some(observation => observation.sourceId === source.id)
+  );
+  const availableObservations = HistoricalData.verifiedObservations(dataset, {
+    measure: filters.measure,
+    category: filters.category,
+    periodType: filters.periodType
+  });
+  const periods = Array.from(new Set(availableObservations
+    .map(HistoricalData.observationPeriod)
+    .filter(Boolean))).sort();
+  const categories = Array.from(new Set(availableObservations
+    .map(observation => observation.category)
+    .filter(Boolean))).sort();
+  const comparisons = HistoricalData.buildComparisons(
+    observations,
+    filters.year,
+    filters.compareYear,
+    verifiedSources
+  );
+  res.json({
+    status: observations.length ? 'available' : 'no-verified-observations',
+    researchQuestion: 'How have recorded public-safety patterns in Kathmandu Valley changed over time, and what contextual factors should be considered before interpreting those changes?',
+    geography: { name: 'Kathmandu Valley', level: 'valley-wide' },
+    measureDefinitions: HistoricalData.MEASURES,
+    reportingPeriodTypes: HistoricalData.REPORTING_PERIOD_TYPES,
+    filters,
+    availableFilters: {
+      periods,
+      categories,
+      measures: HistoricalData.MEASURES,
+      reportingPeriodTypes: HistoricalData.REPORTING_PERIOD_TYPES
+    },
+    sources: verifiedSources,
+    comparisons,
+    sourceCount: verifiedSources.length,
+    observationCount: observations.length,
+    observations,
+    warnings: observations.length ? [] : [
+      'No verified historical observations are available. No research values or comparisons are being shown.',
+      'The checked-in synthetic benchmark is separate and is not used as historical evidence.'
     ]
   });
 });
