@@ -16,8 +16,12 @@ validated operational guidance.
 - `data/` contains the canonical synthetic data and separate runtime data
   files, plus a curated store for verified historical source observations.
   Do not commit local runtime records.
-- `public/research/history/` provides the historical research workspace at
-  `/research/history`, backed by a read-only API and evidence store that is
+- `public/research/`, `public/discover/`, `public/methods/`, and
+  `public/sources/` provide the bilingual public research workspace,
+  including current-year source coverage, temporal comparison, geographic
+  scope, methods, and source-register pages.
+- `public/research/history/` provides the historical comparison workspace at
+  `/research/history`, backed by read-only APIs and an evidence store that is
   separate from the synthetic benchmark.
 - `storage/json-storage.js` provides atomic best-effort local JSON persistence
   and a deployment read-only adapter.
@@ -48,5 +52,7 @@ experimental outputs. They are not validated real-world predictions or
 operational instructions. See [SECURITY.md](./SECURITY.md),
 [docs/architecture.md](./docs/architecture.md), and
 [docs/deployment.md](./docs/deployment.md) for boundaries and deployment
-requirements. The historical workspace currently has no verified source
-documents or observations; see [docs/historical-research.md](./docs/historical-research.md).
+requirements. The historical store contains a Shrawan bulletin candidate awaiting
+independent review and currently has no verified observations. Official
+archive metadata is kept separately from values; see
+[docs/historical-research.md](./docs/historical-research.md).

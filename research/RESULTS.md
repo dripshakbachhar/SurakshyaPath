@@ -15,6 +15,11 @@ The experiment compares four deterministic incident-risk scoring models on a syn
 
 All reported results are computational outputs from the repository's current implementation.
 
+This results report covers synthetic algorithm experiments only. It does not
+include official CID bulletin values or historical public-safety observations.
+The historical workspace keeps source candidates separate and currently has
+no verified observations.
+
 ## 2. Risk-model comparison
 
 For the canonical seed (208304):

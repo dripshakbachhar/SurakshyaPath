@@ -1,5 +1,51 @@
 {
-  "schemaVersion": 1,
-  "sources": [],
-  "observations": []
+  "schemaVersion": 2,
+  "sources": [
+    {
+      "id": "cid-y9-i4-shrawan-2083",
+      "title": "वर्ष ९, अंक ४, साउन २०८३",
+      "publisher": "Nepal Police, Crime Investigation Department",
+      "publicationDate": "2083-05-16",
+      "publicationDateCalendarSystem": "BS",
+      "verificationStatus": "needs_review",
+      "sourceUrl": "https://cid.nepalpolice.gov.np/media/filer_public/45/36/4536eab4-1ad3-480e-9911-3c692c4acc3e/shrawan-masik-bulletin-2083-05-18.pdf"
+    }
+  ],
+  "observations": [
+    {
+      "id": "cid-y9-i4-shrawan-2083-kathmandu-valley-registered-cases",
+      "sourceId": "cid-y9-i4-shrawan-2083",
+      "pageNumber": 7,
+      "printedPageNumber": 5,
+      "publicationDate": "2083-05-16",
+      "publicationDateCalendarSystem": "BS",
+      "reportingPeriod": {
+        "start": "2083-04",
+        "end": "2083-04",
+        "calendarSystem": "BS"
+      },
+      "fiscalYear": "2083/84",
+      "calendarYear": null,
+      "nepaliYear": 2083,
+      "month": "Shrawan",
+      "geography": {
+        "name": "Kathmandu Valley",
+        "level": "valley-wide"
+      },
+      "measure": "registered_cases",
+      "category": "all",
+      "originalText": "काठमाडौं उपत्यका तथा प्रदेशगत मासिक (साउन) मुद्दा दर्ता तथ्याङ्क",
+      "originalNumericText": "१५६७",
+      "originalValue": 1567,
+      "normalizedValue": 1567,
+      "unit": "cases",
+      "valueStatus": "observed",
+      "extractionMethod": "manual visual transcription with PDF text-layer cross-check",
+      "verificationStatus": "needs_review",
+      "comparabilityGroup": "cid-monthly-registered-case-count",
+      "reportingPeriodType": "monthly",
+      "reportingDefinition": null,
+      "classificationVersion": null
+    }
+  ]
 }

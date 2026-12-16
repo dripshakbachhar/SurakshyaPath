@@ -257,7 +257,12 @@ The spatial distribution is generated rather than collected from individual real
 
 ### Aggregate source context
 
-The project's documented aggregate incident count provides contextual grounding, but the synthetic records should not be presented as a reconstruction of individual official cases.
+The official CID archive lists monthly aggregate bulletin PDFs, but the
+historical workspace currently has no verified observations. One Shrawan
+chart transcription is awaiting an independent check and is excluded from
+these experiments. The synthetic records are not derived from or calibrated
+to that source and must not be presented as a reconstruction of individual
+official cases.
 
 ### Heuristic routing
 

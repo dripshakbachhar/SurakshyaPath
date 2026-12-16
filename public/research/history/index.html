@@ -5,105 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="A transparent historical research workspace for verified, aggregate public-safety records in Kathmandu Valley." />
   <meta name="theme-color" content="#f5f3ed" />
-  <title>Historical Research · SurakshyaPath</title>
+  <title data-i18n-en="Historical Research · SurakshyaPath" data-i18n-ne="ऐतिहासिक अनुसन्धान · सुरक्षापथ">Historical Research · SurakshyaPath</title>
   <link rel="icon" href="/images/surakshya-path-logo.png" type="image/png" />
   <link rel="stylesheet" href="/css/tokens.css" />
   <link rel="stylesheet" href="/css/history.css" />
+  <link rel="stylesheet" href="/css/research-pages.css" />
+  <script src="/js/research-shell.js" defer></script>
   <script src="/js/history.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to historical research</a>
-  <header class="history-header">
-    <a class="wordmark" href="/" aria-label="SurakshyaPath home">
-      <img src="/images/surakshya-path-logo.png" alt="" />
-      <span>SurakshyaPath <small>Research workspace</small></span>
-    </a>
-    <nav aria-label="Site navigation">
-      <a href="/">Overview</a>
-      <a href="/workspace.html?tab=research">Synthetic experiments</a>
-      <a href="/workspace.html">Workspace</a>
-    </nav>
-  </header>
+  <a class="skip-link" href="#main-content" data-i18n-en="Skip to historical research" data-i18n-ne="ऐतिहासिक अनुसन्धानमा जानुहोस्">Skip to historical research</a>
+  <header data-research-header></header>
 
   <main id="main-content" class="history-main" tabindex="-1">
     <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">Kathmandu Valley · Historical evidence</p>
-      <h1 id="page-title">Patterns need context.</h1>
-      <p class="research-question">How have recorded public-safety patterns in Kathmandu Valley changed over time, and what contextual factors should be considered before interpreting those changes?</p>
-      <p class="intro-copy">This workspace is designed for verified, source-backed aggregate records. It separates recorded administrative measures from underlying crime occurrence and shows no historical result unless its source and extraction have been verified.</p>
+      <p class="eyebrow" data-i18n-en="Kathmandu Valley · Historical evidence" data-i18n-ne="काठमाडौँ उपत्यका · ऐतिहासिक प्रमाण">Kathmandu Valley · Historical evidence</p>
+      <h1 id="page-title" data-i18n-en="Patterns need context." data-i18n-ne="प्रवृत्तिलाई सन्दर्भ चाहिन्छ।">Patterns need context.</h1>
+      <p class="research-question" data-i18n-en="How have recorded public-safety patterns in Kathmandu Valley changed over time, and what contextual factors should be considered before interpreting those changes?" data-i18n-ne="काठमाडौँ उपत्यकामा अभिलेखित सार्वजनिक-सुरक्षा प्रवृत्ति समयसँगै कसरी बदलिए, र ती परिवर्तन बुझ्नुअघि कुन सन्दर्भ विचार गर्नुपर्छ?">How have recorded public-safety patterns in Kathmandu Valley changed over time, and what contextual factors should be considered before interpreting those changes?</p>
+      <p class="intro-copy" data-i18n-en="This workspace is designed for verified, source-backed aggregate records. It separates recorded administrative measures from underlying crime occurrence and shows no historical result unless its source and extraction have been verified." data-i18n-ne="यो कार्यक्षेत्र प्रमाणित, स्रोत-आधारित समष्टिगत अभिलेखका लागि हो। यसले प्रशासनिक दर्ता र अन्तर्निहित अपराध घटनालाई अलग राख्छ र स्रोत तथा तथ्य उतार पुष्टि नभएसम्म ऐतिहासिक नतिजा देखाउँदैन।">This workspace is designed for verified, source-backed aggregate records. It separates recorded administrative measures from underlying crime occurrence and shows no historical result unless its source and extraction have been verified.</p>
     </section>
 
     <section class="selection-section" aria-labelledby="selection-title">
       <div class="section-heading">
-        <p class="eyebrow">01 / Define the comparison</p>
-        <h2 id="selection-title">Historical selection</h2>
+        <p class="eyebrow" data-i18n-en="01 / Define the comparison" data-i18n-ne="०१ / तुलना परिभाषित गर्नुहोस्">01 / Define the comparison</p>
+        <h2 id="selection-title" data-i18n-en="Historical selection" data-i18n-ne="ऐतिहासिक छनोट">Historical selection</h2>
       </div>
       <form id="history-filters" class="filter-grid">
         <label>
-          <span>Primary period</span>
+          <span data-i18n-en="Primary period" data-i18n-ne="मुख्य अवधि">Primary period</span>
           <select id="primary-period" name="year" disabled>
-            <option value="">No verified periods available</option>
+            <option value="" data-i18n-en="No verified periods available" data-i18n-ne="प्रमाणित अवधि उपलब्ध छैन">No verified periods available</option>
           </select>
         </label>
         <label>
-          <span>Compare with</span>
+          <span data-i18n-en="Compare with" data-i18n-ne="सँग तुलना">Compare with</span>
           <select id="compare-period" name="compareYear" disabled>
-            <option value="">No verified periods available</option>
+            <option value="" data-i18n-en="No verified periods available" data-i18n-ne="प्रमाणित अवधि उपलब्ध छैन">No verified periods available</option>
           </select>
         </label>
         <label>
-          <span>Administrative measure</span>
+          <span data-i18n-en="Administrative measure" data-i18n-ne="प्रशासनिक मापन">Administrative measure</span>
           <select id="measure" name="measure">
-            <option value="registered_cases">Registered cases</option>
-            <option value="complaints">Complaints</option>
-            <option value="arrests">Arrests</option>
-            <option value="accused_persons">Accused persons</option>
-            <option value="other_administrative_indicator">Other administrative indicator</option>
+            <option value="registered_cases" data-i18n-en="Registered cases" data-i18n-ne="दर्ता भएका मुद्दा">Registered cases</option>
+            <option value="complaints" data-i18n-en="Complaints" data-i18n-ne="उजुरी">Complaints</option>
+            <option value="arrests" data-i18n-en="Arrests" data-i18n-ne="पक्राउ">Arrests</option>
+            <option value="accused_persons" data-i18n-en="Accused persons" data-i18n-ne="अभियुक्त व्यक्ति">Accused persons</option>
+            <option value="other_administrative_indicator" data-i18n-en="Other administrative indicator" data-i18n-ne="अन्य प्रशासनिक सूचक">Other administrative indicator</option>
           </select>
         </label>
         <label>
-          <span>Category</span>
+          <span data-i18n-en="Category" data-i18n-ne="वर्ग">Category</span>
           <select id="category" name="category" disabled>
-            <option value="">All documented categories</option>
+            <option value="" data-i18n-en="All documented categories" data-i18n-ne="अभिलेखित सबै वर्ग">All documented categories</option>
           </select>
         </label>
         <label>
-          <span>Reporting period</span>
+          <span data-i18n-en="Reporting period" data-i18n-ne="प्रतिवेदन अवधि">Reporting period</span>
           <select id="period-type" name="periodType">
-            <option value="">All period types</option>
-            <option value="monthly">Monthly</option>
-            <option value="annual">Annual</option>
-            <option value="cumulative">Cumulative</option>
-            <option value="other">Other</option>
+            <option value="" data-i18n-en="All period types" data-i18n-ne="सबै अवधि प्रकार">All period types</option>
+            <option value="monthly" data-i18n-en="Monthly" data-i18n-ne="मासिक">Monthly</option>
+            <option value="annual" data-i18n-en="Annual" data-i18n-ne="वार्षिक">Annual</option>
+            <option value="cumulative" data-i18n-en="Cumulative" data-i18n-ne="सञ्चित">Cumulative</option>
+            <option value="other" data-i18n-en="Other" data-i18n-ne="अन्य">Other</option>
           </select>
         </label>
         <div class="scope-control">
-          <span>Geographical scope</span>
-          <strong>Kathmandu Valley</strong>
-          <small>Valley-wide records only</small>
+          <span data-i18n-en="Geographical scope" data-i18n-ne="भौगोलिक दायरा">Geographical scope</span>
+          <strong data-i18n-en="Kathmandu Valley" data-i18n-ne="काठमाडौँ उपत्यका">Kathmandu Valley</strong>
+          <small data-i18n-en="Valley-wide records only" data-i18n-ne="उपत्यका-व्यापी अभिलेख मात्र">Valley-wide records only</small>
         </div>
       </form>
-      <p id="history-status" class="status-line" role="status" aria-live="polite">Loading verified historical evidence…</p>
+      <p id="history-status" class="status-line" role="status" aria-live="polite" data-i18n-en="Loading verified historical evidence…" data-i18n-ne="प्रमाणित ऐतिहासिक प्रमाण लोड हुँदैछ…">Loading verified historical evidence…</p>
     </section>
 
     <section class="analysis-section" aria-labelledby="comparison-title">
       <div class="section-heading">
-        <p class="eyebrow">02 / Read the evidence</p>
-        <h2 id="comparison-title">Historical comparison</h2>
+        <p class="eyebrow" data-i18n-en="02 / Read the evidence" data-i18n-ne="०२ / प्रमाण पढ्नुहोस्">02 / Read the evidence</p>
+        <h2 id="comparison-title" data-i18n-en="Historical comparison" data-i18n-ne="ऐतिहासिक तुलना">Historical comparison</h2>
       </div>
       <div id="quality-warning" class="quality-warning" role="note" hidden></div>
       <div class="analysis-grid">
         <section class="visual-panel" aria-labelledby="chart-title">
           <div class="panel-heading">
-            <div><p class="eyebrow">Comparison view</p><h3 id="chart-title">Recorded values by period</h3></div>
-            <span id="chart-unit" class="unit-label">Unit depends on source measure</span>
+            <div><p class="eyebrow" data-i18n-en="Comparison view" data-i18n-ne="तुलना दृश्य">Comparison view</p><h3 id="chart-title" data-i18n-en="Recorded values by period" data-i18n-ne="अवधिअनुसार अभिलेखित मान">Recorded values by period</h3></div>
+            <span id="chart-unit" class="unit-label" data-i18n-en="Unit depends on source measure" data-i18n-ne="एकाइ स्रोतको मापनमा निर्भर हुन्छ">Unit depends on source measure</span>
           </div>
           <div id="comparison-chart" class="chart-area" aria-live="polite"></div>
           <div class="table-wrap">
             <table>
-              <caption>Verified historical observations available for the selected filters</caption>
+              <caption data-i18n-en="Verified historical observations available for the selected filters" data-i18n-ne="छानिएका विकल्पका प्रमाणित ऐतिहासिक अवलोकन">Verified historical observations available for the selected filters</caption>
               <thead>
-                <tr><th scope="col">Reporting period</th><th scope="col">Category</th><th scope="col">Recorded value</th><th scope="col">Source</th><th scope="col">Original Nepali text</th></tr>
+                <tr><th scope="col" data-i18n-en="Reporting period" data-i18n-ne="प्रतिवेदन अवधि">Reporting period</th><th scope="col" data-i18n-en="Category" data-i18n-ne="वर्ग">Category</th><th scope="col" data-i18n-en="Recorded value" data-i18n-ne="अभिलेखित मान">Recorded value</th><th scope="col" data-i18n-en="Source" data-i18n-ne="स्रोत">Source</th><th scope="col" data-i18n-en="Original Nepali text" data-i18n-ne="मूल नेपाली पाठ">Original Nepali text</th></tr>
               </thead>
               <tbody id="observations-table"></tbody>
             </table>
@@ -111,64 +103,65 @@
         </section>
 
         <aside class="comparison-notes" aria-labelledby="change-title">
-          <p class="eyebrow">Calculated, not causal</p>
-          <h3 id="change-title">Difference between periods</h3>
+          <p class="eyebrow" data-i18n-en="Calculated, not causal" data-i18n-ne="गणना गरिएको, कारणात्मक होइन">Calculated, not causal</p>
+          <h3 id="change-title" data-i18n-en="Difference between periods" data-i18n-ne="अवधिबीचको अन्तर">Difference between periods</h3>
           <div id="comparison-results" class="comparison-results">
-            <p class="empty-note">A comparison requires two verified periods and compatible records.</p>
+            <p class="empty-note" data-i18n-en="A comparison requires two verified periods and compatible records." data-i18n-ne="तुलनाका लागि दुई प्रमाणित अवधि र तुलनीय अभिलेख आवश्यक छन्।">A comparison requires two verified periods and compatible records.</p>
           </div>
-          <p class="formula-note">Absolute change = primary value − comparison value. Percentage change uses the comparison value as its denominator; it is undefined when that value is zero.</p>
+          <p class="formula-note" data-i18n-en="Absolute change = primary value − comparison value. Percentage change uses the comparison value as its denominator; it is undefined when that value is zero." data-i18n-ne="निरपेक्ष परिवर्तन = मुख्य मान − तुलना मान। प्रतिशत परिवर्तनको हर तुलना मान हो; तुलना मान शून्य हुँदा यो परिभाषित हुँदैन।">Absolute change = primary value − comparison value. Percentage change uses the comparison value as its denominator; it is undefined when that value is zero.</p>
         </aside>
       </div>
     </section>
 
     <section class="context-section" aria-labelledby="context-title">
       <div class="section-heading">
-        <p class="eyebrow">03 / Assess the record</p>
-        <h2 id="context-title">What can shape the record?</h2>
+        <p class="eyebrow" data-i18n-en="03 / Assess the record" data-i18n-ne="०३ / अभिलेख मूल्याङ्कन गर्नुहोस्">03 / Assess the record</p>
+        <h2 id="context-title" data-i18n-en="What can shape the record?" data-i18n-ne="अभिलेखलाई के कुराले असर गर्न सक्छ?">What can shape the record?</h2>
       </div>
       <div class="context-grid">
         <article>
-          <h3>Reporting consistency</h3>
-          <p id="coverage-summary">Source coverage and reporting dates are not yet documented in the historical workspace.</p>
-          <p>Changes in definitions, classification, geographic coverage, or reporting cadence can break a comparison. An absent archive entry is not assumed to be a zero or a missing month.</p>
+          <h3 data-i18n-en="Reporting consistency" data-i18n-ne="प्रतिवेदन निरन्तरता">Reporting consistency</h3>
+          <p id="coverage-summary" data-i18n-en="Source coverage and reporting dates are not yet documented in the historical workspace." data-i18n-ne="स्रोत पहुँच र प्रतिवेदन मिति ऐतिहासिक कार्यक्षेत्रमा अझै अभिलेखित छैनन्।">Source coverage and reporting dates are not yet documented in the historical workspace.</p>
+          <p data-i18n-en="Changes in definitions, classification, geographic coverage, or reporting cadence can break a comparison. An absent archive entry is not assumed to be a zero or a missing month." data-i18n-ne="परिभाषा, वर्गीकरण, भौगोलिक पहुँच वा प्रतिवेदन तालिकामा परिवर्तनले तुलना अमान्य बनाउन सक्छ। अभिलेखमा अंक नदेखिएको अवस्थालाई शून्य वा हराएको महिना मानिँदैन।">Changes in definitions, classification, geographic coverage, or reporting cadence can break a comparison. An absent archive entry is not assumed to be a zero or a missing month.</p>
         </article>
         <article>
-          <h3>Documented context</h3>
-          <p id="context-summary">No contextual source has been verified for this period. Possible explanations are not presented as findings.</p>
-          <p>Population movement, policy changes, and reporting practices require their own reliable sources before they can be used as explanatory context.</p>
+          <h3 data-i18n-en="Documented context" data-i18n-ne="अभिलेखित सन्दर्भ">Documented context</h3>
+          <p id="context-summary" data-i18n-en="No contextual source has been verified for this period. Possible explanations are not presented as findings." data-i18n-ne="यस अवधिका लागि कुनै सन्दर्भ स्रोत प्रमाणित छैन। सम्भावित व्याख्यालाई निष्कर्षका रूपमा प्रस्तुत गरिएको छैन।">No contextual source has been verified for this period. Possible explanations are not presented as findings.</p>
+          <p data-i18n-en="Population movement, policy changes, and reporting practices require their own reliable sources before they can be used as explanatory context." data-i18n-ne="जनसङ्ख्या आवागमन, नीतिगत परिवर्तन र प्रतिवेदन अभ्यासलाई व्याख्यात्मक सन्दर्भ बनाउन तिनका आफ्नै भरपर्दा स्रोत आवश्यक छन्।">Population movement, policy changes, and reporting practices require their own reliable sources before they can be used as explanatory context.</p>
         </article>
         <article>
-          <h3>Population and resources</h3>
-          <p>No population denominator or compatible published resource series is available here. Rates and resource-to-case comparisons are therefore not calculated.</p>
-          <p>Historical census denominators do not, by themselves, represent short-term population movement.</p>
+          <h3 data-i18n-en="Population and resources" data-i18n-ne="जनसङ्ख्या र स्रोत">Population and resources</h3>
+          <p data-i18n-en="No population denominator or compatible published resource series is available here. Rates and resource-to-case comparisons are therefore not calculated." data-i18n-ne="यहाँ जनसङ्ख्या हर वा तुलनीय प्रकाशित स्रोत-शृङ्खला उपलब्ध छैन। त्यसैले दर वा स्रोत-मुद्दा तुलना गणना गरिएको छैन।">No population denominator or compatible published resource series is available here. Rates and resource-to-case comparisons are therefore not calculated.</p>
+          <p data-i18n-en="Historical census denominators do not, by themselves, represent short-term population movement." data-i18n-ne="ऐतिहासिक जनगणनाको हरले मात्र अल्पकालीन जनसङ्ख्या आवागमन प्रतिनिधित्व गर्दैन।">Historical census denominators do not, by themselves, represent short-term population movement.</p>
         </article>
       </div>
     </section>
 
     <section class="sources-section" aria-labelledby="sources-title">
       <div class="section-heading">
-        <p class="eyebrow">04 / Trace the source</p>
-        <h2 id="sources-title">Source inspection</h2>
+        <p class="eyebrow" data-i18n-en="04 / Trace the source" data-i18n-ne="०४ / स्रोत पछ्याउनुहोस्">04 / Trace the source</p>
+        <h2 id="sources-title" data-i18n-en="Source inspection" data-i18n-ne="स्रोत निरीक्षण">Source inspection</h2>
       </div>
       <div id="source-list" class="source-list">
-        <p class="empty-note">No source documents are currently registered as verified historical evidence.</p>
+        <p class="empty-note" data-i18n-en="No source documents are currently registered as verified historical evidence." data-i18n-ne="हाल कुनै स्रोत कागजात प्रमाणित ऐतिहासिक प्रमाणका रूपमा दर्ता छैन।">No source documents are currently registered as verified historical evidence.</p>
       </div>
+      <a href="/sources" data-research-link data-i18n-en="Open the full source register" data-i18n-ne="पूरा स्रोत दर्ता खोल्नुहोस्">Open the full source register</a>
     </section>
 
     <details class="methodology">
-      <summary>Definitions and methodology</summary>
+      <summary data-i18n-en="Definitions and methodology" data-i18n-ne="परिभाषा र विधि">Definitions and methodology</summary>
       <div class="methodology-copy">
-        <p><strong>Recorded cases are not the same as underlying crime occurrence.</strong> Counts describe administrative records under a particular reporting definition; they can be affected by reporting, registration, and classification practices.</p>
-        <p>Complaints, registered cases, arrests, and accused persons are distinct measures and are never combined. Monthly totals and cumulative totals remain separate. Only observations with a verified source, verified extraction, compatible reporting definitions, and Kathmandu Valley-wide scope may enter a comparison.</p>
-        <p>A displayed zero is a source-reported zero. Missing, unavailable, and suppressed values are represented separately and are not converted to zero. Comparison periods must share a documented measure, unit, period type, comparability group, geography, definition, and classification version.</p>
-        <p>Nepali numerals are normalized without replacing the preserved source text. Fiscal-year labels are assigned from the reported Nepali month and year using Shrawan as the fiscal-year start; dates are not inferred from incomplete source text.</p>
+        <p><strong data-i18n-en="Recorded cases are not the same as underlying crime occurrence." data-i18n-ne="दर्ता भएका मुद्दा अन्तर्निहित अपराध घटनासँग समान होइनन्।">Recorded cases are not the same as underlying crime occurrence.</strong> <span data-i18n-en="Counts describe administrative records under a particular reporting definition; they can be affected by reporting, registration, and classification practices." data-i18n-ne="संख्याले निर्दिष्ट प्रतिवेदन परिभाषाअन्तर्गतका प्रशासनिक अभिलेख जनाउँछ; प्रतिवेदन, दर्ता र वर्गीकरण अभ्यासले यसलाई असर गर्न सक्छ।">Counts describe administrative records under a particular reporting definition; they can be affected by reporting, registration, and classification practices.</span></p>
+        <p data-i18n-en="Complaints, registered cases, arrests, and accused persons are distinct measures and are never combined. Monthly totals and cumulative totals remain separate. Only observations with a verified source, verified extraction, compatible reporting definitions, and Kathmandu Valley-wide scope may enter a comparison." data-i18n-ne="उजुरी, दर्ता भएका मुद्दा, पक्राउ र अभियुक्त व्यक्ति अलग मापन हुन् र कहिल्यै जोडिँदैनन्। मासिक र सञ्चित कुल अलग रहन्छन्। प्रमाणित स्रोत, प्रमाणित उतार, मिल्दो प्रतिवेदन परिभाषा र उपत्यका-व्यापी दायरा भएका अवलोकन मात्र तुलनामा जान सक्छन्।">Complaints, registered cases, arrests, and accused persons are distinct measures and are never combined. Monthly totals and cumulative totals remain separate. Only observations with a verified source, verified extraction, compatible reporting definitions, and Kathmandu Valley-wide scope may enter a comparison.</p>
+        <p data-i18n-en="A displayed zero is a source-reported zero. Missing, unavailable, and suppressed values are represented separately and are not converted to zero. Comparison periods must share a documented measure, unit, period type, comparability group, geography, definition, and classification version." data-i18n-ne="देखाइएको शून्य स्रोतले दिएको शून्य हो। हराएको, अनुपलब्ध र गोप्य मान अलग देखिन्छन् र शून्यमा बदलिँदैनन्। तुलना अवधिमा अभिलेखित मापन, एकाइ, अवधि प्रकार, तुलनीयता समूह, भूगोल, परिभाषा र वर्गीकरण संस्करण मिल्नुपर्छ।">A displayed zero is a source-reported zero. Missing, unavailable, and suppressed values are represented separately and are not converted to zero. Comparison periods must share a documented measure, unit, period type, comparability group, geography, definition, and classification version.</p>
+        <p data-i18n-en="Nepali numerals are normalized without replacing the preserved source text. Fiscal-year labels are assigned from the reported Nepali month and year using Shrawan as the fiscal-year start; dates are not inferred from incomplete source text." data-i18n-ne="मूल स्रोत पाठ नहटाई नेपाली अङ्क सामान्यीकृत गरिन्छ। रिपोर्ट गरिएको नेपाली महिना र वर्षबाट साउनलाई आर्थिक वर्ष सुरु हुने महिना मानी वर्ष छुट्याइन्छ; अपूरो स्रोत पाठबाट मिति अनुमान गरिँदैन।">Nepali numerals are normalized without replacing the preserved source text. Fiscal-year labels are assigned from the reported Nepali month and year using Shrawan as the fiscal-year start; dates are not inferred from incomplete source text.</p>
       </div>
     </details>
   </main>
 
   <footer class="history-footer">
-    <span>SurakshyaPath · Historical Research Workspace</span>
-    <a href="#sources-title">Source register</a>
+    <span data-i18n-en="SurakshyaPath · Historical Research Workspace" data-i18n-ne="सुरक्षापथ · ऐतिहासिक अनुसन्धान कार्यक्षेत्र">SurakshyaPath · Historical Research Workspace</span>
+    <a href="#sources-title" data-i18n-en="Source register" data-i18n-ne="स्रोत दर्ता">Source register</a>
   </footer>
 </body>
 </html>

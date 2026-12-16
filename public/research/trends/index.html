@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f3ed" />
+  <meta name="description" content="Compare compatible, verified historical public-safety records in Kathmandu Valley." />
+  <title data-i18n-en="Historical trends · SurakshyaPath" data-i18n-ne="ऐतिहासिक प्रवृत्ति · सुरक्षापथ">Historical trends · SurakshyaPath</title>
+  <link rel="icon" href="/images/surakshya-path-logo.png" type="image/png" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/research-pages.css" />
+  <script src="/js/research-shell.js" defer></script>
+  <script src="/js/trends.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n-en="Skip to main content" data-i18n-ne="मुख्य सामग्रीमा जानुहोस्">Skip to main content</a>
+  <header data-research-header></header>
+  <main id="main-content" class="research-main" tabindex="-1">
+    <section class="research-hero">
+      <p class="research-eyebrow" data-i18n-en="Temporal analysis" data-i18n-ne="समयगत विश्लेषण">Temporal analysis</p>
+      <h1 data-i18n-en="Compare only what matches." data-i18n-ne="मिल्ने तथ्य मात्र तुलना गर्नुहोस्।">Compare only what matches.</h1>
+      <p data-i18n-en="Period comparisons are available only when measure, unit, reporting type, geography, definition, classification, and source month are compatible. No verified observation pairs are currently available."
+         data-i18n-ne="मापन, एकाइ, प्रतिवेदन प्रकार, भूगोल, परिभाषा, वर्गीकरण र स्रोत-महिना मिल्दा मात्र अवधि तुलना हुन्छ। हाल कुनै प्रमाणित अवलोकन जोडी उपलब्ध छैन।">Period comparisons are available only when measure, unit, reporting type, geography, definition, classification, and source month are compatible. No verified observation pairs are currently available.</p>
+    </section>
+    <section class="research-section" aria-labelledby="trend-controls-title">
+      <h2 id="trend-controls-title" data-i18n-en="Comparison controls" data-i18n-ne="तुलना नियन्त्रण">Comparison controls</h2>
+      <div class="research-controls">
+        <label><span data-i18n-en="Measure" data-i18n-ne="मापन">Measure</span>
+          <select id="trend-measure">
+            <option value="registered_cases" data-i18n-en="Registered cases" data-i18n-ne="दर्ता भएका मुद्दा">Registered cases</option>
+            <option value="complaints" data-i18n-en="Complaints" data-i18n-ne="उजुरी">Complaints</option>
+            <option value="arrests" data-i18n-en="Arrests" data-i18n-ne="पक्राउ">Arrests</option>
+            <option value="accused_persons" data-i18n-en="Accused persons" data-i18n-ne="अभियुक्त व्यक्ति">Accused persons</option>
+            <option value="other_administrative_indicator" data-i18n-en="Other administrative indicator" data-i18n-ne="अन्य प्रशासनिक सूचक">Other administrative indicator</option>
+          </select>
+        </label>
+        <label><span data-i18n-en="Primary period" data-i18n-ne="मुख्य अवधि">Primary period</span>
+          <select id="trend-primary" disabled><option value="">No verified periods</option></select>
+        </label>
+        <label><span data-i18n-en="Compare with" data-i18n-ne="सँग तुलना">Compare with</span>
+          <select id="trend-comparison" disabled><option value="">No verified periods</option></select>
+        </label>
+      </div>
+      <p id="trend-status" class="research-status" role="status" aria-live="polite" data-i18n-en="Checking verified records…" data-i18n-ne="प्रमाणित अभिलेख जाँच हुँदैछ…">Checking verified records…</p>
+      <div id="trend-results" class="data-table-wrap" aria-live="polite"></div>
+      <p data-i18n-en="Percentage change is undefined when the comparison-period value is zero. Descriptive change does not establish a cause or represent underlying crime occurrence."
+         data-i18n-ne="तुलना अवधिको मान शून्य हुँदा प्रतिशत परिवर्तन परिभाषित हुँदैन। वर्णनात्मक परिवर्तनले कारण वा अन्तर्निहित अपराध घटनाको परिमाण स्थापित गर्दैन।">Percentage change is undefined when the comparison-period value is zero. Descriptive change does not establish a cause or represent underlying crime occurrence.</p>
+      <a href="/research/history" data-research-link data-i18n-en="Open the full evidence workspace" data-i18n-ne="पूरा प्रमाण कार्यक्षेत्र खोल्नुहोस्">Open the full evidence workspace</a>
+    </section>
+  </main>
+  <footer class="research-footer" data-research-footer></footer>
+</body>
+</html>

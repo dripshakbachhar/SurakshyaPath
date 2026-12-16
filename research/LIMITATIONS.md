@@ -116,3 +116,18 @@ A stronger future study could:
 6. Add pairwise model comparisons.
 7. Use carefully documented real or validated aggregate datasets where legally and ethically appropriate.
 8. Predefine evaluation metrics before examining outcomes.
+
+## 14. Historical source evidence
+
+The official CID archive currently lists four monthly FY 2083/84 bulletins
+online. One Shrawan chart value is stored as a `needs_review` candidate; it
+requires an independent second-person check and is excluded from historical
+results. The other three listed issues have not been transcribed. No
+historical observation is currently verified, and the synthetic experiment
+does not use these bulletin candidates as input.
+
+Archive listings do not establish complete fiscal-year coverage. No compatible
+population denominator, published resource series, verified geographic
+subdivision, or incident-level coordinates are available for this historical
+analysis. Missing archive entries are not interpreted as zero values or as
+evidence that a reporting system had no records.

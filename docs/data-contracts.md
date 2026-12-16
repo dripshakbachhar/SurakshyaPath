@@ -128,6 +128,36 @@ The data-quality response reports received, accepted and rejected records plus d
 
 Only quality-approved records are eligible for intelligence analysis.
 
+## Historical research contracts
+
+`data/historical-observations.json` uses schema version 2. Each source and
+observation records the calendar system for its publication date; observation
+periods identify BS or AD explicitly. An observation preserves its original
+Nepali numeric token separately from numeric `originalValue` and
+`normalizedValue`; schema validation checks that the original token parses to
+the recorded original value. `nepaliYear` is distinct from Gregorian
+`calendarYear`. Printed page number may be preserved separately from the PDF
+page number.
+
+Only observations with `verificationStatus: "verified"`,
+`valueStatus: "observed"`, and Kathmandu Valley-wide scope are returned by
+`GET /api/research/history`. A genuine zero remains observed. Missing,
+unavailable, and suppressed values retain `null` values and remain distinct.
+Monthly, annual, cumulative, and other period types do not combine.
+
+`data/research-sources.json` is the archive-listing inventory, not the
+observation store. `GET /api/research/sources` returns only official archive
+metadata, source links, and extraction state. It never includes draft numeric
+values. Both historical endpoints are read-only and reject unsupported
+filters or query parameters.
+
+The current inventory contains four official CID bulletin links for
+Shrawan–Kartik 2083. One Shrawan chart value is stored as a `needs_review`
+candidate and three issues are not transcribed. No historical observation is
+currently verified; the public result set is therefore empty. The candidate
+must not be treated as an official result until an independent reviewer checks
+the original PDF page and records reviewer metadata.
+
 ## Compatibility rule
 
 The backend is the source of truth for analytical values. Frontend code must render returned values rather than reimplementing risk or intelligence calculations.

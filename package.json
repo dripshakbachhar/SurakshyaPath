@@ -7,7 +7,7 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "local": "node scripts/local.js",
-    "check": "node --check server.js && node --check data/historical-data.js && node --check public/js/history.js",
+    "check": "node --check server.js && node --check data/historical-data.js && node --check data/research-sources.js && node --check public/js/research-shell.js && node --check public/js/history.js && node --check public/js/source-inventory.js && node --check public/js/trends.js && node --check public/js/geography.js",
     "test": "node --test test/*.test.js",
     "research": "node experiments/run-research.js",
     "research-experiments": "node experiments/run-experiments.js",

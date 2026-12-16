@@ -63,6 +63,8 @@ Read-only endpoints:
 - `GET /api/health`, `/api/config`, `/api/research/summary`, `/api/incidents`,
   `/api/dataset`, `/api/dataset/research`
 - `GET /api/research/history` (curated, read-only verified historical evidence)
+- `GET /api/research/sources` (curated, read-only official archive metadata;
+  no draft numeric observations)
 - `GET /api/risk`, `/api/patrol`, `/api/allocation`, `/api/analytics`,
   `/api/data-quality`, `/api/intelligence`, `/api/diagnostics`, `/api/dashboard`
 

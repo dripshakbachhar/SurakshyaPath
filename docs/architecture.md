@@ -81,14 +81,15 @@ requires a network connection. Response headers include a content security
 policy; cross-origin API mutations are rejected when an `Origin` header is
 present. Neither control provides authentication.
 
-The historical workspace at `/research/history` reads curated records from
-`data/historical-observations.json` through the read-only
-`GET /api/research/history` endpoint. Its source registry and normalized
-observations are separate from the synthetic incident benchmark, imports, and
-local reports. Only verified observations with Valley-wide geography and
-observed values are eligible for results. The historical store has no public
-write endpoint; see `docs/historical-research.md` for source requirements and
-the human verification procedure.
+The bilingual research routes use the read-only
+`GET /api/research/history` and `GET /api/research/sources` endpoints. The
+historical observations in `data/historical-observations.json`, archive
+metadata in `data/research-sources.json`, and the synthetic incident benchmark
+are separate. Only verified observations with Kathmandu Valley-wide
+geography and observed values are eligible for results. Archive metadata
+does not verify a figure. The historical store has no public write endpoint;
+see `docs/historical-research.md` for source requirements and the independent
+review procedure.
 
 Imported files are parsed in the browser; mapped records are transmitted to
 the application server on import. Local imports remain in JSON storage until

@@ -19,7 +19,7 @@
 **An experimental research platform for exploring how spatial-prioritization models influence route and resource-allocation experiments.**
 
 <p align="center">
-  <a href="YOUR_VERIFIED_VERCEL_URL">Live Application</a> ·
+  <a href="#installation-and-local-setup">Run locally</a> ·
   <a href="https://github.com/dripshakbachhar/SurakshyaPath">Source Code</a> ·
   <a href="./PROJECT_OVERVIEW.md">Project Overview</a>
 </p>
@@ -44,6 +44,8 @@ The objective is to make modelling choices transparent and their computational e
 - **Research workspace:** Run reproducible experiments and inspect results.
 - **Historical workspace:** Explore verified, source-backed aggregate records
   for Kathmandu Valley without mixing them with the synthetic benchmark.
+- **Bilingual research routes:** Review current-year source coverage, trends,
+  geographic scope, methods, and source provenance in English or Nepali.
 - **Analytics:** Examine distributions, temporal patterns, and data quality.
 
 ## Research benchmark
@@ -59,10 +61,11 @@ The benchmark uses deterministic synthetic data. Generated locations are not act
 
 See [Data Sources](./data/data_sources.md) and [Research Limitations](./research/LIMITATIONS.md).
 
-The historical workspace currently has no verified source documents or
-observations. The bulletin count cited in earlier project notes has not been
-confirmed against its original document and is excluded from historical
-results. See [Historical Research Methodology](./docs/historical-research.md).
+The official CID archive currently lists four FY 2083/84 bulletin PDFs. One
+Shrawan chart value is stored as a draft extraction awaiting independent
+review; it is excluded from historical results. No historical observation is
+currently verified. See [Historical Research Methodology](./docs/historical-research.md)
+and the [source inventory](./data/data_sources.md).
 
 ## Technology
 

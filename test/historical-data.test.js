@@ -10,14 +10,17 @@ function observation(overrides = {}) {
     sourceId: 'cid-test',
     pageNumber: 1,
     publicationDate: '2082-01-15',
-    reportingPeriod: { start: '2082-01', end: '2082-01' },
+    publicationDateCalendarSystem: 'BS',
+    reportingPeriod: { start: '2082-01', end: '2082-01', calendarSystem: 'BS' },
     fiscalYear: '2081/82',
     calendarYear: null,
+    nepaliYear: 2082,
     month: 'Shrawan',
     geography: { name: 'Kathmandu Valley', level: 'valley-wide' },
     measure: 'registered_cases',
     category: 'all',
     originalText: 'दर्ता भएका जम्मा ०',
+    originalNumericText: String(overrides.originalValue === undefined ? 0 : overrides.originalValue),
     originalValue: 0,
     normalizedValue: 0,
     unit: 'cases',
@@ -42,6 +45,7 @@ function dataset(observations = [observation()]) {
       title: 'Test source',
       publisher: 'Nepal Police',
       publicationDate: null,
+      publicationDateCalendarSystem: 'BS',
       verificationStatus: 'verified',
       sourceUrl: 'https://example.test/test-source.pdf',
       verifiedBy: 'reviewer-test',
@@ -54,6 +58,7 @@ function dataset(observations = [observation()]) {
 test('Nepali digits and Indian-style digit grouping parse without changing source text', () => {
   assert.equal(HistoricalData.normalizeNepaliNumerals('०१२३४५६७८९'), '0123456789');
   assert.equal(HistoricalData.parseNepaliNumber('१,२३,४५६'), 123456);
+  assert.equal(HistoricalData.parseNepaliNumber('1,234,567'), 1234567);
   assert.equal(HistoricalData.parseNepaliNumber('−१२.५'), -12.5);
   assert.throws(() => HistoricalData.parseNepaliNumber('१२,३४'), /supported Nepali\/Arabic number/);
   assert.throws(() => HistoricalData.parseNepaliNumber('१२ cases'), /supported Nepali\/Arabic number/);
@@ -72,6 +77,7 @@ test('historical schema preserves a genuine zero separately from missing values'
   const missing = observation({
     id: 'obs-missing',
     valueStatus: 'missing',
+    originalNumericText: null,
     originalValue: null,
     normalizedValue: null,
     reportingPeriodType: 'cumulative'
@@ -80,6 +86,12 @@ test('historical schema preserves a genuine zero separately from missing values'
   assert.throws(() => HistoricalData.validateHistoricalDataset(dataset([
     observation({ valueStatus: 'unavailable', normalizedValue: 0 })
   ])), /must be null for non-observed values/);
+  assert.throws(() => HistoricalData.validateHistoricalDataset(dataset([
+    observation({ originalNumericText: '१५६८' })
+  ])), /must preserve the source number/);
+  assert.throws(() => HistoricalData.validateHistoricalDataset(dataset([
+    observation({ originalNumericText: null })
+  ])), /must preserve the source number/);
   assert.throws(() => HistoricalData.validateHistoricalDataset({
     ...dataset(),
     sources: [{
@@ -87,6 +99,7 @@ test('historical schema preserves a genuine zero separately from missing values'
       title: 'Unverified',
       publisher: 'Unknown',
       publicationDate: null,
+      publicationDateCalendarSystem: 'BS',
       verificationStatus: 'unverified'
     }]
   }), /cannot be verified while its source is unverified/);
@@ -99,20 +112,34 @@ test('duplicate observations are rejected and cumulative records remain distinct
   );
   const cumulative = observation({
     id: 'obs-cumulative',
-    reportingPeriod: { start: '2082-01', end: '2082-03' },
+    reportingPeriod: { start: '2082-01', end: '2082-03', calendarSystem: 'BS' },
     reportingPeriodType: 'cumulative'
   });
   assert.equal(HistoricalData.validateHistoricalDataset(dataset([observation(), cumulative])).observations.length, 2);
+  const sameBoundsDifferentType = observation({
+    id: 'obs-cumulative-same-bounds',
+    reportingPeriodType: 'cumulative'
+  });
+  assert.equal(HistoricalData.validateHistoricalDataset(dataset([observation(), sameBoundsDifferentType])).observations.length, 2);
 });
 
 test('only verified, observed records are eligible for historical results', () => {
   const records = [
     observation(),
-    observation({ id: 'review', reportingPeriod: { start: '2082-02', end: '2082-02' }, verificationStatus: 'needs_review' }),
-    observation({ id: 'zero-missing', reportingPeriod: { start: '2082-03', end: '2082-03' }, valueStatus: 'suppressed', originalValue: null, normalizedValue: null }),
-    observation({ id: 'district', reportingPeriod: { start: '2082-04', end: '2082-04' }, geography: { name: 'Kathmandu', level: 'district' } })
+    observation({ id: 'review', reportingPeriod: { start: '2082-02', end: '2082-02', calendarSystem: 'BS' }, verificationStatus: 'needs_review' }),
+    observation({ id: 'zero-missing', reportingPeriod: { start: '2082-03', end: '2082-03', calendarSystem: 'BS' }, valueStatus: 'suppressed', originalNumericText: null, originalValue: null, normalizedValue: null }),
+    observation({ id: 'district', reportingPeriod: { start: '2082-04', end: '2082-04', calendarSystem: 'BS' }, geography: { name: 'Kathmandu', level: 'district' } })
   ];
   assert.deepEqual(HistoricalData.verifiedObservations(dataset(records)).map(record => record.id), ['obs-1']);
+});
+
+test('the checked-in CID extraction candidate preserves source numerals but remains unverified', () => {
+  const stored = HistoricalData.loadHistoricalDataset();
+  assert.equal(stored.observations.length, 1);
+  assert.equal(stored.observations[0].originalNumericText, '१५६७');
+  assert.equal(stored.observations[0].originalValue, 1567);
+  assert.equal(stored.observations[0].verificationStatus, 'needs_review');
+  assert.deepEqual(HistoricalData.verifiedObservations(stored), []);
 });
 
 test('comparability checks flag incompatible or undocumented reporting definitions', () => {
@@ -134,7 +161,7 @@ test('comparability checks flag incompatible or undocumented reporting definitio
 test('historical comparisons pair same-month compatible records and guard zero denominators', () => {
   const baseline = observation({
     id: 'baseline',
-    reportingPeriod: { start: '2081-04', end: '2081-04' },
+    reportingPeriod: { start: '2081-04', end: '2081-04', calendarSystem: 'BS' },
     fiscalYear: '2081/82',
     month: 'Shrawan',
     normalizedValue: 0,
@@ -142,7 +169,7 @@ test('historical comparisons pair same-month compatible records and guard zero d
   });
   const current = observation({
     id: 'current',
-    reportingPeriod: { start: '2082-04', end: '2082-04' },
+    reportingPeriod: { start: '2082-04', end: '2082-04', calendarSystem: 'BS' },
     fiscalYear: '2082/83',
     month: 'Shrawan',
     normalizedValue: 12,

@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'surakshyapath-static-v4';
+const CACHE_NAME = 'surakshyapath-static-v5';
 const PRECACHE_URLS = [
   '/',
   '/offline.html',
@@ -8,8 +8,15 @@ const PRECACHE_URLS = [
   '/css/tokens.css',
   '/css/landing.css',
   '/css/workspace.css',
+  '/css/history.css',
+  '/css/research-pages.css',
   '/css/offline.css',
   '/js/pwa.js',
+  '/js/research-shell.js',
+  '/js/history.js',
+  '/js/source-inventory.js',
+  '/js/trends.js',
+  '/js/geography.js',
   '/images/surakshya-path-logo.png'
 ];
 const STATIC_URLS = new Set(PRECACHE_URLS);

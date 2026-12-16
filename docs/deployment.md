@@ -39,12 +39,13 @@ Public read-only mode does not initialize a persistent write adapter and does
 not accept imports, dataset switches, or community reports. It does not expose
 visitor-specific storage.
 
-The historical workspace at `/research/history` is a static page backed by
-`GET /api/research/history`. Its curated source and observation file is
-packaged with the application and is read-only at runtime. No historical
-observation is currently verified in the repository, so the endpoint returns
-an explicit empty state. Do not add a public upload or JSON write route for
-historical source material.
+The bilingual research routes are static pages backed by
+`GET /api/research/history` and `GET /api/research/sources`. The curated
+observation store and source inventory are packaged with the application and
+are read-only at runtime. A draft Shrawan bulletin transcription is awaiting
+independent review, so no historical observation is currently verified and
+the results endpoint returns an explicit empty state. Do not add a public
+upload or JSON write route for historical source material.
 
 The browser parses a selected CSV/JSON file locally. On submission, the mapped
 records—not the original file—are transmitted to the application server. Do

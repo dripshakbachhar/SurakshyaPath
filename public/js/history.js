@@ -1,6 +1,7 @@
 'use strict';
 
 (() => {
+  const t = window.SurakshyaResearch.t;
   const filtersForm = document.getElementById('history-filters');
   const controls = {
     primary: document.getElementById('primary-period'),
@@ -58,15 +59,16 @@
   }
 
   function sourceLabel(source, pageNumber) {
-    return `${source ? source.title : 'Source unavailable'}, p. ${pageNumber}`;
+    return `${source ? source.title : t('Source unavailable', 'स्रोत उपलब्ध छैन')}, p. ${pageNumber}`;
   }
 
   function renderChart(comparisons) {
     if (!comparisons.length) {
       appendEmpty(
         chart,
-        'No comparable verified records',
-        'The source archive has no compatible observation pairs for these selections. No synthetic values are substituted.'
+        t('No comparable verified records', 'तुलनीय प्रमाणित अभिलेख छैनन्'),
+        t('The source archive has no compatible observation pairs for these selections. No synthetic values are substituted.',
+          'यी छनोटका लागि स्रोत अभिलेखमा तुलनीय अवलोकन जोडी छैनन्। कृत्रिम मान राखिएको छैन।')
       );
       return;
     }
@@ -145,7 +147,7 @@
       const cell = document.createElement('td');
       cell.colSpan = 5;
       cell.className = 'table-empty';
-      cell.textContent = 'No verified observations match these selections.';
+      cell.textContent = t('No verified observations match these selections.', 'यी छनोटसँग मिल्ने प्रमाणित अवलोकन छैनन्।');
       row.appendChild(cell);
       tableBody.appendChild(row);
       return;
@@ -155,7 +157,7 @@
       const period = observation.fiscalYear || observation.calendarYear || observation.reportingPeriod.start;
       const cells = [
         period,
-        observation.category || 'Uncategorized',
+        observation.category || t('Uncategorized', 'वर्गीकृत छैन'),
         `${observation.normalizedValue} ${observation.unit}`,
         sourceLabel(sourceById.get(observation.sourceId), observation.pageNumber),
         observation.originalText
@@ -175,8 +177,10 @@
       const empty = document.createElement('p');
       empty.className = 'empty-note';
       empty.textContent = controls.primary.value && controls.compare.value
-        ? 'No compatible verified records are available for both selected periods.'
-        : 'A comparison requires two verified periods and compatible records.';
+        ? t('No compatible verified records are available for both selected periods.',
+          'छानिएका दुवै अवधिका लागि तुलनीय प्रमाणित अभिलेख उपलब्ध छैनन्।')
+        : t('A comparison requires two verified periods and compatible records.',
+          'तुलनाका लागि दुई प्रमाणित अवधि र तुलनीय अभिलेख आवश्यक छन्।');
       comparisonResults.appendChild(empty);
       return;
     }
@@ -186,11 +190,14 @@
       const heading = document.createElement('strong');
       heading.textContent = `${item.category}${item.month ? ` · ${item.month}` : ''}`;
       const difference = document.createElement('span');
-      difference.textContent = `Absolute change: ${item.absoluteChange} ${item.unit}`;
+      difference.textContent = t(`Absolute change: ${item.absoluteChange} ${item.unit}`,
+        `निरपेक्ष परिवर्तन: ${item.absoluteChange} ${item.unit}`);
       const percent = document.createElement('span');
       percent.textContent = item.percentageChangeStatus === 'zero-denominator'
-        ? 'Percentage change: undefined because the comparison value is zero.'
-        : `Percentage change: ${item.percentageChange.toFixed(1)}%`;
+        ? t('Percentage change: undefined because the comparison value is zero.',
+          'प्रतिशत परिवर्तन: तुलना मान शून्य भएकाले परिभाषित छैन।')
+        : t(`Percentage change: ${item.percentageChange.toFixed(1)}%`,
+          `प्रतिशत परिवर्तन: ${item.percentageChange.toFixed(1)}%`);
       const citation = document.createElement('span');
       citation.textContent = `${sourceLabel(item.primarySource, item.primarySource.pageNumber)}; ${sourceLabel(item.comparisonSource, item.comparisonSource.pageNumber)}.`;
       entry.append(heading, difference, percent, citation);
@@ -203,8 +210,12 @@
     if (!sources.length) {
       const empty = document.createElement('p');
       empty.className = 'empty-note';
-      empty.textContent = 'No source documents are currently registered as verified historical evidence.';
-      sourceList.appendChild(empty);
+      empty.textContent = t('No source documents are currently registered as verified historical evidence.',
+        'हाल कुनै स्रोत कागजात प्रमाणित ऐतिहासिक प्रमाणका रूपमा दर्ता छैन।');
+      const link = document.createElement('a');
+      link.href = '/sources';
+      link.textContent = t('Inspect archive-listed sources and review status.', 'अभिलेखमा सूचीबद्ध स्रोत र पुनरावलोकन अवस्था हेर्नुहोस्।');
+      sourceList.append(empty, link);
       return;
     }
     for (const source of sources) {
@@ -239,14 +250,21 @@
   async function loadHistory() {
     if (activeRequest) activeRequest.abort();
     activeRequest = new AbortController();
-    status.textContent = 'Loading verified historical evidence…';
+    status.textContent = t('Loading verified historical evidence…', 'प्रमाणित ऐतिहासिक प्रमाण लोड हुँदैछ…');
     try {
-      const response = await fetch(queryUrl(), {
-        headers: { Accept: 'application/json' },
-        signal: activeRequest.signal
-      });
-      const data = await response.json();
+      const [response, inventoryResponse] = await Promise.all([
+        fetch(queryUrl(), {
+          headers: { Accept: 'application/json' },
+          signal: activeRequest.signal
+        }),
+        fetch('/api/research/sources', {
+          headers: { Accept: 'application/json' },
+          signal: activeRequest.signal
+        })
+      ]);
+      const [data, inventory] = await Promise.all([response.json(), inventoryResponse.json()]);
       if (!response.ok) throw new Error(data.error || `Historical data request failed (${response.status}).`);
+      if (!inventoryResponse.ok) throw new Error(inventory.error || `Source inventory request failed (${inventoryResponse.status}).`);
       updateOptions(data);
       renderTable(data.observations, data.sources);
       renderChart(data.comparisons);
@@ -254,24 +272,36 @@
       renderSources(data.sources);
       const noEvidence = data.observationCount === 0;
       status.textContent = noEvidence
-        ? 'No verified historical observations match these selections.'
-        : `${data.observationCount} verified observation${data.observationCount === 1 ? '' : 's'} available for these selections.`;
+        ? t('No verified historical observations match these selections.',
+          'यी छनोटसँग मिल्ने प्रमाणित ऐतिहासिक अवलोकन छैनन्।')
+        : t(`${data.observationCount} verified observation${data.observationCount === 1 ? '' : 's'} available for these selections.`,
+          `यी छनोटका लागि ${data.observationCount} प्रमाणित अवलोकन उपलब्ध छन्।`);
       warning.hidden = !noEvidence;
       warning.textContent = noEvidence
-        ? data.warnings.join(' ')
-        : 'Recorded counts are administrative measures. They do not measure all underlying crime occurrence.';
+        ? t('No verified historical observations are available. No research values or comparisons are being shown. The checked-in synthetic benchmark is separate.',
+          'प्रमाणित ऐतिहासिक अवलोकन उपलब्ध छैनन्। कुनै अनुसन्धान मान वा तुलना देखाइएको छैन। कृत्रिम बेन्चमार्क अलग राखिएको छ।')
+        : t('Recorded counts are administrative measures. They do not measure all underlying crime occurrence.',
+          'अभिलेखित संख्या प्रशासनिक मापन हुन्। तिनले अन्तर्निहित सबै अपराध घटना मापन गर्दैनन्।');
       coverageSummary.textContent = data.sourceCount
-        ? `${data.sourceCount} verified source document${data.sourceCount === 1 ? '' : 's'} contribute to the selected evidence. Period coverage is limited to the verified records listed below.`
-        : 'No verified source documents or reporting periods are available. Coverage, missing months, and classification consistency cannot yet be assessed.';
+        ? t(`${data.sourceCount} verified source document${data.sourceCount === 1 ? '' : 's'} contribute to the selected evidence. Period coverage is limited to the verified records listed below.`,
+          `चयनित प्रमाणमा ${data.sourceCount} प्रमाणित स्रोत कागजात छन्। अवधि पहुँच तलका प्रमाणित अभिलेखमा सीमित छ।`)
+        : t(`${inventory.publications.length} official CID bulletin links are listed for FY ${inventory.selectedFiscalYear}. One draft extraction awaits a second-person review; the other listed issues are not transcribed. This is not complete year coverage.`,
+          `आ.व. ${inventory.selectedFiscalYear} का ${inventory.publications.length} आधिकारिक CID बुलेटिन लिङ्क सूचीबद्ध छन्। एउटा प्रारम्भिक उतार दोस्रो व्यक्तिको जाँच पर्खिरहेको छ; अन्य सूचीबद्ध अंक उतारिएका छैनन्। यो पूरा वर्षको पहुँच होइन।`);
       contextSummary.textContent = data.sourceCount
-        ? 'Context must be read from documented sources attached to the selected record. No causal explanation is calculated from descriptive counts.'
-        : 'No contextual source has been verified for this period. Possible explanations are not presented as findings.';
+        ? t('Context must be read from documented sources attached to the selected record. No causal explanation is calculated from descriptive counts.',
+          'सन्दर्भ चयनित अभिलेखसँग जोडिएका दस्तावेजित स्रोतबाट पढ्नुपर्छ। वर्णनात्मक संख्याबाट कारणात्मक व्याख्या गणना गरिँदैन।')
+        : t('No contextual source has been verified for this period. Possible explanations are not presented as findings.',
+          'यस अवधिका लागि कुनै सन्दर्भ स्रोत प्रमाणित छैन। सम्भावित व्याख्यालाई निष्कर्षका रूपमा प्रस्तुत गरिएको छैन।');
     } catch (error) {
       if (error.name === 'AbortError') return;
-      status.textContent = `Historical evidence could not be loaded: ${error.message}`;
+      status.textContent = t(`Historical evidence could not be loaded: ${error.message}`,
+        `ऐतिहासिक प्रमाण लोड हुन सकेन: ${error.message}`);
       warning.hidden = false;
-      warning.textContent = 'The workspace could not retrieve its read-only evidence response. No chart or comparison is being presented.';
-      appendEmpty(chart, 'Evidence unavailable', 'Check the connection and reload to request the historical API again.');
+      warning.textContent = t('The workspace could not retrieve its read-only evidence response. No chart or comparison is being presented.',
+        'कार्यस्थलले पढ्न-मात्र प्रमाण प्रतिक्रिया प्राप्त गर्न सकेन। कुनै चार्ट वा तुलना देखाइएको छैन।');
+      appendEmpty(chart, t('Evidence unavailable', 'प्रमाण उपलब्ध छैन'),
+        t('Check the connection and reload to request the historical API again.',
+          'जडान जाँचेर पुनः लोड गरी ऐतिहासिक API अनुरोध गर्नुहोस्।'));
       renderTable([], []);
       renderComparisons([]);
     }

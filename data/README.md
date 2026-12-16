@@ -4,9 +4,10 @@ This directory documents the data used by SurakshyaPath.
 
 The current spatial layer is **synthetic** and exists for algorithm testing. It should not be interpreted as a collection of real police incident coordinates.
 
-- Unverified project citation: 1,567 registered cases for Kathmandu Valley in Shrawan 2083. The cited CID bulletin is not present in the repository and this value is excluded from historical results; see `data_sources.md`.
+- Official CID archive metadata: `research-sources.json` records four FY 2083/84 bulletin links found on the official archive page. The source PDFs remain online and are not checked into this repository.
+- Historical extraction candidate: one Shrawan 2083 chart value is stored as `needs_review` in `historical-observations.json`; the public historical API excludes it until an independent reviewer verifies the source page and transcription.
 - Synthetic spatial records: 1,567 generated records used to exercise the risk, routing, and allocation algorithms.
-- The synthetic generator is deterministic so the experiment can be reproduced without claiming that the generated coordinates are real observations.
+- The synthetic generator is deterministic so the experiment can be reproduced without claiming that the generated coordinates are real observations or derived from CID statistics.
 
 Synthetic `age_days` values are day-level simulation inputs. The live dashboard represents them as UTC date intervals with `time.origin: "synthetic"`; its compatibility `ts` value is not an observed timestamp. Hourly charts and peak-hour outputs therefore remain unavailable for this benchmark.
 

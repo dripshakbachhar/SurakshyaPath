@@ -25,10 +25,23 @@ test('historical API returns an honest empty state and rejects invalid filters',
   assert.equal(result.sourceCount, 0);
   assert.equal(result.observationCount, 0);
   assert.deepEqual(result.observations, []);
+  assert.deepEqual(result.sources, []);
   assert.match(result.researchQuestion, /recorded public-safety patterns/);
   assert.ok(result.warnings.some(warning => /No verified historical observations/.test(warning)));
   assert.deepEqual(result.availableFilters.periods, []);
   assert.deepEqual(result.availableFilters.categories, []);
+
+  const sourceInventoryResponse = await fetch(`http://127.0.0.1:${server.address().port}/api/research/sources`);
+  const sourceInventory = await sourceInventoryResponse.json();
+  assert.equal(sourceInventoryResponse.status, 200);
+  assert.equal(sourceInventoryResponse.headers.get('cache-control'), 'no-store');
+  assert.equal(sourceInventory.publications.length, 4);
+  assert.equal(sourceInventory.publications[0].fiscalYear, '2083/84');
+  assert.equal(sourceInventory.publications[0].extractionStatus, 'needs-human-review');
+  assert.equal(Object.hasOwn(sourceInventory.publications[0], 'originalValue'), false);
+
+  const sourceInventoryQuery = await fetch(`http://127.0.0.1:${server.address().port}/api/research/sources?measure=registered_cases`);
+  assert.equal(sourceInventoryQuery.status, 400);
 
   const invalidMeasure = await fetch(`${base}?measure=synthetic_incidents`);
   assert.equal(invalidMeasure.status, 400);
@@ -50,4 +63,18 @@ test('historical API returns an honest empty state and rejects invalid filters',
   const workspacePage = await fetch(`http://127.0.0.1:${server.address().port}/research/history`);
   assert.equal(workspacePage.status, 200);
   assert.match(await workspacePage.text(), /Patterns need context/);
+
+  const researchRoutes = [
+    ['/discover', 'Start with the record'],
+    ['/research/current-year', 'Fiscal year 2083/84'],
+    ['/research/trends', 'Compare only what matches'],
+    ['/research/geography', 'Valley-wide, not invented detail'],
+    ['/methods', 'Make every comparison inspectable'],
+    ['/sources', 'Follow the source']
+  ];
+  for (const [route, heading] of researchRoutes) {
+    const page = await fetch(`http://127.0.0.1:${server.address().port}${route}`);
+    assert.equal(page.status, 200, `${route} should be available`);
+    assert.ok((await page.text()).includes(heading), `${route} should render its page heading`);
+  }
 });

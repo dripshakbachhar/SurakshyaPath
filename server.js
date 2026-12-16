@@ -17,6 +17,7 @@ const Temporal = require('./public/js/temporal');
 const { loadSyntheticIncidents } = require('./data/live-incidents');
 const { prepareImportedDataset } = require('./data/imported-dataset');
 const HistoricalData = require('./data/historical-data');
+const ResearchSources = require('./data/research-sources');
 const { createStorage, PersistentStorageError, resolveOperatingMode } = require('./storage/json-storage');
 const ImportLimits = require('./public/js/import-limits');
 const RESEARCH_SUMMARY = require('./experiments/results/summary/research-summary.json');
@@ -352,6 +353,12 @@ app.get('/api/research/summary', (req, res) => {
       'Spatial rankings, routes, and allocations are experimental outputs, not validated real-world operational instructions.'
     ]
   });
+});
+app.get('/api/research/sources', (req, res) => {
+  if (Object.keys(req.query).length) {
+    return res.status(400).json({ error: 'The research source inventory does not accept query parameters.' });
+  }
+  res.json(ResearchSources.loadSourceInventory());
 });
 app.get('/api/research/history', (req, res) => {
   const allowed = new Set(['measure', 'category', 'year', 'compareYear', 'periodType']);
