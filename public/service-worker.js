@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'surakshyapath-static-v5';
+const CACHE_NAME = 'surakshyapath-static-v7';
 const PRECACHE_URLS = [
   '/',
   '/offline.html',

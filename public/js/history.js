@@ -285,8 +285,21 @@
       coverageSummary.textContent = data.sourceCount
         ? t(`${data.sourceCount} verified source document${data.sourceCount === 1 ? '' : 's'} contribute to the selected evidence. Period coverage is limited to the verified records listed below.`,
           `चयनित प्रमाणमा ${data.sourceCount} प्रमाणित स्रोत कागजात छन्। अवधि पहुँच तलका प्रमाणित अभिलेखमा सीमित छ।`)
-        : t(`${inventory.publications.length} official CID bulletin links are listed for FY ${inventory.selectedFiscalYear}. One draft extraction awaits a second-person review; the other listed issues are not transcribed. This is not complete year coverage.`,
-          `आ.व. ${inventory.selectedFiscalYear} का ${inventory.publications.length} आधिकारिक CID बुलेटिन लिङ्क सूचीबद्ध छन्। एउटा प्रारम्भिक उतार दोस्रो व्यक्तिको जाँच पर्खिरहेको छ; अन्य सूचीबद्ध अंक उतारिएका छैनन्। यो पूरा वर्षको पहुँच होइन।`);
+        : (() => {
+          const currentYearPublications = inventory.publications.filter(publication =>
+            publication.fiscalYear === inventory.selectedFiscalYear
+          );
+          const reviewCount = currentYearPublications.filter(publication =>
+            publication.extractionStatus === 'needs-human-review'
+          ).length;
+          const untranscribedCount = currentYearPublications.filter(publication =>
+            publication.extractionStatus === 'not-transcribed'
+          ).length;
+          return t(
+            `${currentYearPublications.length} official CID bulletin links are listed for FY ${inventory.selectedFiscalYear}; ${reviewCount} extraction candidate(s) await independent review and ${untranscribedCount} issue(s) have not been transcribed. This is not complete year coverage.`,
+            `आ.व. ${inventory.selectedFiscalYear} का ${currentYearPublications.length} आधिकारिक CID बुलेटिन लिङ्क सूचीबद्ध छन्; ${reviewCount} उतार स्वतन्त्र पुनरावलोकन पर्खिरहेका छन् र ${untranscribedCount} अंक उतारिएका छैनन्। यो पूरा वर्षको पहुँच होइन।`
+          );
+        })();
       contextSummary.textContent = data.sourceCount
         ? t('Context must be read from documented sources attached to the selected record. No causal explanation is calculated from descriptive counts.',
           'सन्दर्भ चयनित अभिलेखसँग जोडिएका दस्तावेजित स्रोतबाट पढ्नुपर्छ। वर्णनात्मक संख्याबाट कारणात्मक व्याख्या गणना गरिँदैन।')

@@ -35,10 +35,11 @@ test('historical API returns an honest empty state and rejects invalid filters',
   const sourceInventory = await sourceInventoryResponse.json();
   assert.equal(sourceInventoryResponse.status, 200);
   assert.equal(sourceInventoryResponse.headers.get('cache-control'), 'no-store');
-  assert.equal(sourceInventory.publications.length, 4);
-  assert.equal(sourceInventory.publications[0].fiscalYear, '2083/84');
-  assert.equal(sourceInventory.publications[0].extractionStatus, 'needs-human-review');
-  assert.equal(Object.hasOwn(sourceInventory.publications[0], 'originalValue'), false);
+  assert.equal(sourceInventory.publications.length, 7);
+  const shrawan = sourceInventory.publications.find(publication => publication.monthEnglish === 'Shrawan');
+  assert.equal(shrawan.fiscalYear, '2083/84');
+  assert.equal(shrawan.extractionStatus, 'needs-human-review');
+  assert.equal(Object.hasOwn(shrawan, 'originalValue'), false);
 
   const sourceInventoryQuery = await fetch(`http://127.0.0.1:${server.address().port}/api/research/sources?measure=registered_cases`);
   assert.equal(sourceInventoryQuery.status, 400);

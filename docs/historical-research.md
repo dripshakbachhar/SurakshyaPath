@@ -8,8 +8,13 @@ metadata is kept separately in `data/research-sources.json` and served through
 `GET /api/research/sources`.
 
 The official [CID monthly e-bulletin archive](https://cid.nepalpolice.gov.np/publication/4/)
-listed four FY 2083/84 issues, Shrawan through Kartik 2083, when checked on
-2026-12-16. The PDFs are online and are not copied into this repository.
+was rechecked on 2026-12-17. Its first page lists seven issues from Baisakh
+through Kartik 2083. The Baisakh, Jestha, and Asar issues are FY 2082/83
+because the Nepali fiscal year begins in Shrawan; Shrawan through Kartik are
+FY 2083/84. These seven leads are not a complete fiscal-year series. The
+archive also paginates older issues; those records have not yet been added to
+the curated source inventory. The PDFs are online and are not copied into
+this repository.
 One Shrawan chart value has been transcribed into the curated store as
 `needs_review`, with its PDF page, Nepali numerals, calendar system, and source
 URL preserved. The PDF text layer is not a reliable substitute for independent

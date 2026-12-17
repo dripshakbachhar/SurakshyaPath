@@ -1,11 +1,61 @@
 {
   "schemaVersion": 1,
   "archiveUrl": "https://cid.nepalpolice.gov.np/publication/4/",
-  "archiveCheckedAt": "2026-12-16",
+  "archiveCheckedAt": "2026-12-17",
+  "archivePagesReviewed": [1, 2, 3, 4, 5, 6],
   "publisher": "Nepal Police, Crime Investigation Department",
   "selectedFiscalYear": "2083/84",
-  "coverageNote": "Four monthly issue links for Shrawan through Kartik 2083 were listed for FY 2083/84 on the checked archive page. Archive listing does not establish complete year coverage or verify any bulletin figures.",
+  "coverageNote": "Seven issues from Baisakh through Kartik 2083 are catalogued here. Baisakh through Asar belong to FY 2082/83; Shrawan through Kartik belong to FY 2083/84. CID archive pages 1–6 and the older Nepal Police Operations archive were reviewed, but older listings are not yet itemized. This register is not a complete archive and does not verify bulletin figures.",
+  "coverageNoteNepali": "वैशाखदेखि कार्तिक २०८३ सम्मका सात अंक यहाँ सूचीकृत छन्। वैशाखदेखि असार आ.व. २०८२/८३ र साउनदेखि कार्तिक आ.व. २०८३/८४ मा पर्छन्। CID अभिलेखका पृष्ठ १–६ र नेपाल प्रहरी अपरेसनको पुरानो अभिलेख हेरिएको छ, तर पुराना सूचीका अंकहरू अझै छुट्टै दर्ता गरिएका छैनन्। यो पूर्ण अभिलेख होइन र बुलेटिनका तथ्याङ्क प्रमाणित भएको जनाउँदैन।",
   "publications": [
+    {
+      "id": "cid-y9-i1-baishakh-2083",
+      "title": "वर्ष-९, अंक १, वैशाख २०८३",
+      "titleEnglish": "Year 9, Issue 1, Baisakh 2083",
+      "fiscalYear": "2082/83",
+      "nepaliYear": 2083,
+      "monthNumber": 1,
+      "monthEnglish": "Baisakh",
+      "monthNepali": "वैशाख",
+      "issueNumber": 1,
+      "publicationDate": "2083-02-13",
+      "publicationDateCalendarSystem": "BS",
+      "archiveStatus": "listed",
+      "extractionStatus": "not-transcribed",
+      "sourceUrl": "https://cid.nepalpolice.gov.np/media/filer_public/c7/66/c766f401-fb81-4fdb-bf49-dae9eb97a6f1/baishakh-ebulletin-2083-02-13_.pdf"
+    },
+    {
+      "id": "cid-y9-i2-jestha-2083",
+      "title": "वर्ष-९, अंक २, जेठ २०८३",
+      "titleEnglish": "Year 9, Issue 2, Jestha 2083",
+      "fiscalYear": "2082/83",
+      "nepaliYear": 2083,
+      "monthNumber": 2,
+      "monthEnglish": "Jestha",
+      "monthNepali": "जेठ",
+      "issueNumber": 2,
+      "publicationDate": "2083-03-10",
+      "publicationDateCalendarSystem": "BS",
+      "archiveStatus": "listed",
+      "extractionStatus": "not-transcribed",
+      "sourceUrl": "https://cid.nepalpolice.gov.np/media/filer_public/0e/e3/0ee3bcf9-c636-4fff-b8a3-72b3f37c176a/jeth-ebulletin-2083-03-10.pdf"
+    },
+    {
+      "id": "cid-y9-i3-asar-2083",
+      "title": "वर्ष ९, अंक ३, असार २०८३",
+      "titleEnglish": "Year 9, Issue 3, Asar 2083",
+      "fiscalYear": "2082/83",
+      "nepaliYear": 2083,
+      "monthNumber": 3,
+      "monthEnglish": "Asar",
+      "monthNepali": "असार",
+      "issueNumber": 3,
+      "publicationDate": "2083-04-14",
+      "publicationDateCalendarSystem": "BS",
+      "archiveStatus": "listed",
+      "extractionStatus": "not-transcribed",
+      "sourceUrl": "https://cid.nepalpolice.gov.np/media/filer_public/c3/9d/c39d7178-cf83-45e2-881a-cfe9eb97a6f1/ashar-final-bulletin-2083.pdf"
+    },
     {
       "id": "cid-y9-i4-shrawan-2083",
       "title": "वर्ष ९, अंक ४, साउन २०८३",
@@ -68,7 +118,7 @@
       "publicationDateCalendarSystem": "BS",
       "archiveStatus": "listed",
       "extractionStatus": "not-transcribed",
-      "sourceUrl": "https://cid.nepalpolice.gov.np/media/filer_public/9e/d5/9ed5f0ee-3d45-40ff-b225-76d03d64dbd0/kartik-ebulletin-2083.pdf"
+      "sourceUrl": "https://cid.nepalpolice.gov.np/media/filer_public/9e/d5/9ed5f0ee-3d45-40ff-b225-76d03d64dbd0/kartik-ebulletin-2083-08-11.pdf"
     }
   ]
 }

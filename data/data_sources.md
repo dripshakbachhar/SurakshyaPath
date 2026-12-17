@@ -3,11 +3,14 @@
 ## Nepal Police CID monthly e-bulletins
 
 The official [CID Crime Monthly E-Bulletin archive](https://cid.nepalpolice.gov.np/publication/4/)
-lists monthly bulletin PDFs. The four FY 2083/84 issues found on the checked
-archive page are Shrawan (Year 9, Issue 4), Bhadra (Issue 5), Ashoj (Issue 6),
-and Kartik (Issue 7), with publication dates recorded in Bikram Sambat in
-`data/research-sources.json`. The archive page was checked on 2026-12-16.
-These are source leads, not proof of complete fiscal-year coverage.
+lists monthly bulletin PDFs. The first page, checked on 2026-12-17, lists
+seven Year 9 issues from Baisakh through Kartik 2083. Baisakh, Jestha, and
+Asar belong to FY 2082/83; Shrawan, Bhadra, Ashoj, and Kartik belong to FY
+2083/84 under the Shrawan-start fiscal calendar. Publication dates, original
+titles, and official links are recorded in `data/research-sources.json`.
+These are source leads, not proof of complete fiscal-year coverage. The
+archive also paginates older issues; those listings have not yet been added
+to the curated source inventory.
 
 The Shrawan 2083 PDF is available at its
 [official source URL](https://cid.nepalpolice.gov.np/media/filer_public/45/36/4536eab4-1ad3-480e-9911-3c692c4acc3e/shrawan-masik-bulletin-2083-05-18.pdf).
@@ -15,8 +18,9 @@ Its page 7 contains a Kathmandu Valley monthly case-registration chart. One
 chart label has been transcribed into `data/historical-observations.json` as
 an observed-value candidate with `verificationStatus: "needs_review"`.
 Because a second-person review is still required, it is excluded from all
-public historical results and comparisons. The other three listed issues
-have not been transcribed. No figure from these bulletins is currently
+public historical results and comparisons. The other three FY 2083/84 issues
+and the three Baisakh–Asar 2083 issues assigned to FY 2082/83 have not been
+transcribed. No figure from these bulletins is currently
 presented as verified research evidence.
 
 The [CID Crime Information Collection Unit page](https://cid.nepalpolice.gov.np/cid-wings/crime-information-collection-unit/)

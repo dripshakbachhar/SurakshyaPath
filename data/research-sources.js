@@ -32,13 +32,20 @@ function validateSourceInventory(inventory) {
       !/^\d{4}-\d{2}-\d{2}$/.test(inventory.archiveCheckedAt)) {
     throw new TypeError('Research source inventory archiveCheckedAt must be a YYYY-MM-DD date.');
   }
-  for (const field of ['publisher', 'selectedFiscalYear', 'coverageNote']) {
+  for (const field of ['publisher', 'selectedFiscalYear', 'coverageNote', 'coverageNoteNepali']) {
     if (typeof inventory[field] !== 'string' || inventory[field].trim() === '') {
       throw new TypeError(`Research source inventory ${field} must be a non-empty string.`);
     }
   }
+  if (!Array.isArray(inventory.archivePagesReviewed) ||
+      inventory.archivePagesReviewed.length === 0 ||
+      inventory.archivePagesReviewed.some(page => !Number.isInteger(page) || page < 1) ||
+      new Set(inventory.archivePagesReviewed).size !== inventory.archivePagesReviewed.length) {
+    throw new TypeError('Research source inventory archivePagesReviewed must contain unique positive page numbers.');
+  }
   const sourceIds = new Set();
   const periodKeys = new Set();
+  const fiscalYears = new Set();
   inventory.publications.forEach((publication, index) => {
     const prefix = `publications[${index}]`;
     if (!publication || typeof publication !== 'object' || Array.isArray(publication)) {
@@ -59,6 +66,7 @@ function validateSourceInventory(inventory) {
     if (fiscalYearForNepaliMonth(publication.nepaliYear, publication.monthNumber) !== publication.fiscalYear) {
       throw new TypeError(`${prefix}.fiscalYear does not match its Nepali year and month.`);
     }
+    fiscalYears.add(publication.fiscalYear);
     if (publication.publicationDateCalendarSystem !== 'BS' ||
         typeof publication.publicationDate !== 'string' ||
         !/^\d{4}-\d{2}-\d{2}$/.test(publication.publicationDate)) {
@@ -77,6 +85,9 @@ function validateSourceInventory(inventory) {
     if (periodKeys.has(periodKey)) throw new TypeError(`Duplicate research publication period: ${periodKey}.`);
     periodKeys.add(periodKey);
   });
+  if (!fiscalYears.has(inventory.selectedFiscalYear)) {
+    throw new TypeError('Research source inventory selectedFiscalYear must identify a listed fiscal year.');
+  }
   return inventory;
 }
 

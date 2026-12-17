@@ -151,12 +151,14 @@ metadata, source links, and extraction state. It never includes draft numeric
 values. Both historical endpoints are read-only and reject unsupported
 filters or query parameters.
 
-The current inventory contains four official CID bulletin links for
-Shrawan–Kartik 2083. One Shrawan chart value is stored as a `needs_review`
-candidate and three issues are not transcribed. No historical observation is
-currently verified; the public result set is therefore empty. The candidate
-must not be treated as an official result until an independent reviewer checks
-the original PDF page and records reviewer metadata.
+The inventory contains seven official CID bulletin links from Baisakh through
+Kartik 2083. Baisakh–Asar belong to FY 2082/83 and Shrawan–Kartik belong to
+FY 2083/84 under the Shrawan-start fiscal calendar. One Shrawan chart value is
+stored as a `needs_review` candidate; the other six issues are not transcribed.
+No historical observation is currently verified, so the public result set is
+empty. The candidate must not be treated as an official result until an
+independent reviewer checks the original PDF page and records reviewer
+metadata. Older archive pagination remains to be catalogued.
 
 ## Compatibility rule
 

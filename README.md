@@ -1,19 +1,12 @@
 
-<p align="center">
-  <img src="assets/visuals/03_github_readme_hero.png" width="100%">
-</p>
-
-## Research Overview
+## Synthetic research figure
 
 <p align="center">
-  <img src="assets/visuals/01_graphical_abstract.png" width="100%">
+  <img src="research/figures/risk-model-comparison.svg" width="90%" alt="Top-zone consistency across five synthetic experiment seeds">
 </p>
 
-## Research Poster
-
-<p align="center">
-  <img src="assets/visuals/02_linkedin_research_poster.png" width="75%">
-</p>
+This figure describes the synthetic benchmark only; it is not evidence about
+real-world crime patterns or operational effectiveness.
 # SurakshyaPath · सुरक्षापथ
 
 **An experimental research platform for exploring how spatial-prioritization models influence route and resource-allocation experiments.**
